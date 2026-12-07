@@ -1,0 +1,33 @@
+---
+/**
+ * One product in the archive, drawn as a VHS spine.
+ * A native <details>: the copy is in the HTML and it opens without JavaScript.
+ */
+import type { Tape } from '../data/site';
+import Todo from './Todo.astro';
+
+type Props = Tape;
+
+const { catalog, name, status, date, blurb, body, href, linkLabel } = Astro.props;
+---
+
+<details class="tape">
+  <summary class="tape__spine">
+    <span class="tape__catalog">Tape {catalog}</span>
+    <span class="tape__status"><i class="glyph glyph--rec" aria-hidden="true"></i>{status}</span>
+    <h3 class="tape__name glitch" data-text={name}>{name}</h3>
+    <span class="tape__date"><Todo value={date} /></span>
+    <span class="tape__blurb">{blurb}</span>
+    <span class="tape__transport" aria-hidden="true">
+      <span class="tape__play"><i class="glyph glyph--play"></i>Play</span>
+      <span class="tape__stop"><i class="glyph glyph--stop"></i>Stop</span>
+    </span>
+  </summary>
+  <div class="tape__playback">
+    <p class="tape__osd osd osd--signal" aria-hidden="true">
+      <i class="glyph glyph--play"></i>Play<span>Tape {catalog}</span>
+    </p>
+    {body.map((paragraph) => <p>{paragraph}</p>)}
+    <a class="btn" href={href}>{linkLabel}</a>
+  </div>
+</details>

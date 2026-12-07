@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Tape from '../components/Tape.astro';
+import Todo from '../components/Todo.astro';
+import { site, tapes, emptySlots, customWork, openTodos, isTodo } from '../data/site';
+
+if (openTodos.length) {
+  console.warn(`\n[particalmist] TODO placeholders still open: ${openTodos.join(', ')}. Fill them in src/data/site.ts.\n`);
+}
+---
+
+<Base>
+  <!-- 1. Hero -->
+  <section class="hero" id="top" data-tune aria-labelledby="hero-title">
+    <div class="wrap hero__inner">
+      <p class="hero__osd osd osd--signal" aria-hidden="true"><span>Lab archive</span><span>SP</span></p>
+      <div class="hero__body">
+        <p class="hero__wordmark display glitch" data-text={site.name} aria-hidden="true">{site.name}</p>
+        <div class="hero__rail" aria-hidden="true"></div>
+        <h1 class="hero__title" id="hero-title">
+          Particalmist is a two-person software studio that builds its own products and custom software for auto
+          dealerships.
+        </h1>
+        <p class="hero__lede">
+          We work from <Todo value={site.location} />. One product is live: Nitruz, AI vehicle photography for
+          dealerships.
+        </p>
+        <p class="hero__actions">
+          <a class="btn" href="#archive"><i class="glyph glyph--play" aria-hidden="true"></i>Open the archive</a>
+          <a class="btn btn--ghost" href="#contact">Contact</a>
+        </p>
+      </div>
+    </div>
+    <div class="hero__noise" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2. Archive -->
+  <section class="section" id="archive" data-tune data-ch="01" aria-labelledby="archive-title">
+    <div class="wrap section__grid">
+      <SectionHead ch="01" channel="Archive" title="Archive" id="archive-title">
+        Every product we ship gets a tape. One is live. The empty slots are for what we ship next.
+      </SectionHead>
+      <ol class="shelf" role="list">
+        {
+          tapes.map((tape) => (
+            <li>
+              <Tape {...tape} />
+            </li>
+          ))
+        }
+        {
+          emptySlots.map((catalog) => (
+            <li class="slot-empty osd">
+              <span>Tape {catalog}</span>
+              <span>SLOT EMPTY</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. Custom work -->
+  <section class="section" id="custom-work" data-tune data-ch="02" aria-labelledby="custom-work-title">
+    <div class="wrap section__grid">
+      <SectionHead ch="02" channel="Lab" title="Custom software for dealerships" id="custom-work-title" />
+      <ol class="lines" role="list">
+        {customWork.map((line) => <li>{line}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. The lab -->
+  <section class="section" id="lab" data-tune data-ch="02" aria-labelledby="lab-title">
+    <div class="wrap section__grid">
+      <SectionHead ch="02" channel="Lab" title="The lab" id="lab-title" />
+      <div class="section__body">
+        <p>
+          {site.legalName} is a two-person studio in <Todo value={site.location} />. We build and run our own products,
+          and we build custom software for auto dealerships.
+        </p>
+        <ul class="crew" role="list">
+          {
+            site.founders.map((name, index) => (
+              <li>
+                <span class="crew__role osd">Founder {String(index + 1).padStart(2, '0')}</span>
+                <span class="crew__name">
+                  <Todo value={name} />
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Contact -->
+  <section class="section" id="contact" data-tune data-ch="03" aria-labelledby="contact-title">
+    <div class="wrap section__grid">
+      <SectionHead ch="03" channel="Contact" title="Contact" id="contact-title" />
+      <div class="section__body">
+        <p class="rec osd osd--signal" aria-hidden="true"><i class="glyph glyph--rec"></i>Rec</p>
+        <p>Email is the one way to reach us. Ask about Nitruz, or tell us what you need built for your dealership.</p>
+        <a class:list={['contact__mail', { todo: isTodo(site.email) }]} href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+  </section>
+</Base>

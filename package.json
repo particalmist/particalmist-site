@@ -1,0 +1,27 @@
+{
+  "name": "particalmist-site",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "images": "node scripts/make-images.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
+  },
+  "private": true,
+  "description": "Marketing site for Particalmist LLC. Astro, static output, plain CSS."
+}

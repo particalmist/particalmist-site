@@ -1,0 +1,12 @@
+---
+/** Prints a value. If it is still a TODO placeholder, boxes it so it stands out. */
+import { isTodo } from '../data/site';
+
+interface Props {
+  value: string;
+}
+
+const { value } = Astro.props;
+---
+
+{isTodo(value) ? <span class="todo">{value}</span> : value}

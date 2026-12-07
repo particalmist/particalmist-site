@@ -1,0 +1,284 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import osdFont from '../assets/fonts/vt323-latin-400.woff?url';
+import sansRegular from '../assets/fonts/ibm-plex-sans-latin-400.woff2?url';
+import sansSemibold from '../assets/fonts/ibm-plex-sans-latin-600.woff2?url';
+import { site, isTodo } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Error pages: keep out of the index and drop the canonical link. */
+  noindex?: boolean;
+  /** Sticky deck, footer and Organization data. Off for the 404 page. */
+  chrome?: boolean;
+}
+
+const { title = site.title, description = site.description, noindex = false, chrome = true } = Astro.props;
+
+const origin = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(Astro.url.pathname, origin).href;
+const home = new URL('/', origin).href;
+const ogImage = new URL('/og.png', origin).href;
+const year = new Date().getFullYear();
+
+const channels = [
+  { no: '01', name: 'Archive', href: '#archive' },
+  { no: '02', name: 'Lab', href: '#custom-work' },
+  { no: '03', name: 'Contact', href: '#contact' },
+];
+
+// Organization data for search engines. Placeholders stay out until filled in.
+const founders = site.founders.filter((name) => !isTodo(name));
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${home}#organization`,
+      name: site.name,
+      legalName: site.legalName,
+      url: home,
+      logo: new URL('/icon-512.png', origin).href,
+      description: site.description,
+      ...(isTodo(site.email) ? {} : { email: site.email }),
+      ...(isTodo(site.location) ? {} : { address: { '@type': 'PostalAddress', addressLocality: site.location } }),
+      ...(founders.length ? { founder: founders.map((name) => ({ '@type': 'Person', name })) } : {}),
+      brand: {
+        '@type': 'Brand',
+        name: 'Nitruz',
+        url: 'https://nitruz.com/',
+        description: 'AI vehicle photography for dealerships',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      url: home,
+      name: site.name,
+      publisher: { '@id': `${home}#organization` },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#0a0a0c" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="font" type="font/woff" href={osdFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={sansSemibold} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={sansRegular} crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Particalmist. A two-person software studio. Tape 001: Nitruz." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {chrome && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    {
+      chrome && (
+        <>
+          <a class="skip" href="#main">Skip to content</a>
+          <header class="deck" data-deck data-mode="play">
+            <div class="wrap deck__inner">
+              <div class="deck__id">
+                <a class="deck__brand" href="#top">{site.name}</a>
+                <p class="deck__osd" aria-hidden="true">
+                  <span class="deck__mode">
+                    <span data-osd-mode>Play</span>
+                    <i class="glyph glyph--play deck__glyph" />
+                  </span>
+                  <span data-osd-time>00:00:00:00</span>
+                </p>
+              </div>
+              <nav class="channels" aria-label="Channels">
+                <ul role="list">
+                  {channels.map((channel) => (
+                    <li>
+                      <a href={channel.href} data-ch={channel.no}>
+                        <span class="channels__no">CH {channel.no}</span>
+                        <span class="channels__name glitch" data-text={channel.name}>
+                          {channel.name}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+          </header>
+        </>
+      )
+    }
+
+    <main id="main">
+      <slot />
+    </main>
+
+    {
+      chrome && (
+        <>
+          <footer class="eject">
+            <div class="wrap eject__inner">
+              <p class="eject__stop osd">
+                <i class="glyph glyph--stop" aria-hidden="true" />
+                Stop. End of tape.
+              </p>
+              <a class="sticker" href="#top" data-rewind>
+                Be kind. Rewind.
+              </a>
+              <p class="eject__legal">
+                &copy; {year} {site.legalName}. Maker of <a href="https://nitruz.com/">Nitruz</a>.
+              </p>
+            </div>
+          </footer>
+          <div class="rewind" aria-hidden="true">
+            <p class="rewind__osd display">
+              <i class="glyph glyph--rew" />
+              Rew
+            </p>
+          </div>
+        </>
+      )
+    }
+
+    <script>
+      // The page is the tape. Scrolling plays it, so the OSD counter and the
+      // transport mode follow the scroll position. Content never depends on this.
+      const html = document.documentElement;
+      const deck = document.querySelector<HTMLElement>('[data-deck]');
+      const timeEl = document.querySelector<HTMLElement>('[data-osd-time]');
+      const modeEl = document.querySelector<HTMLElement>('[data-osd-mode]');
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+      const FPS = 30;
+      const PX_PER_FRAME = 2;
+      const pad = (n: number) => String(n).padStart(2, '0');
+      const timecode = (y: number) => {
+        const frames = Math.max(0, Math.floor(y / PX_PER_FRAME));
+        const seconds = Math.floor(frames / FPS);
+        return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60, frames % FPS].map(pad).join(':');
+      };
+
+      if (deck && timeEl && modeEl) {
+        const labels = { play: 'Play', ff: 'FF', rew: 'Rew' };
+        // Starts at zero without reading the scroll position, which would force an
+        // early layout. A restored or anchored position fires its own scroll event.
+        let lastY = 0;
+        let idle = 0;
+        let queued = false;
+
+        const setMode = (mode: keyof typeof labels) => {
+          if (deck.dataset.mode === mode) return;
+          deck.dataset.mode = mode;
+          modeEl.textContent = labels[mode];
+        };
+
+        const paint = () => {
+          queued = false;
+          const y = scrollY;
+          timeEl.textContent = timecode(y);
+          if (y !== lastY) setMode(y > lastY ? 'ff' : 'rew');
+          lastY = y;
+          clearTimeout(idle);
+          idle = window.setTimeout(() => setMode('play'), 180);
+        };
+
+        addEventListener(
+          'scroll',
+          () => {
+            // Reduced motion: no spinning counter. Update once the scroll settles.
+            if (calm.matches) {
+              clearTimeout(idle);
+              idle = window.setTimeout(() => (timeEl.textContent = timecode(scrollY)), 140);
+            } else if (!queued) {
+              queued = true;
+              requestAnimationFrame(paint);
+            }
+          },
+          { passive: true },
+        );
+
+        // Section transitions: play the tracking glitch once as each section tunes in.
+        const tuner = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const section = entry.target;
+              tuner.unobserve(section);
+              section.classList.add('is-tuning');
+              setTimeout(() => section.classList.remove('is-tuning'), 700);
+            }
+          },
+          { rootMargin: '0px 0px -22% 0px' },
+        );
+
+        // Light the channel that is on screen.
+        const links = [...document.querySelectorAll<HTMLAnchorElement>('.channels a')];
+        const tracker = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const ch = (entry.target as HTMLElement).dataset.ch;
+              for (const link of links) {
+                if (link.dataset.ch === ch) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
+              }
+            }
+          },
+          { rootMargin: '-45% 0px -50% 0px' },
+        );
+
+        for (const section of document.querySelectorAll<HTMLElement>('[data-tune]')) {
+          tuner.observe(section);
+          tracker.observe(section);
+        }
+
+        // Easter egg: the footer sticker, or typing "rew", rewinds the tape.
+        const rewind = (event?: Event) => {
+          event?.preventDefault();
+          // Keyboard focus goes back to the start of the tape with the page.
+          document.querySelector<HTMLElement>('.deck__brand')?.focus({ preventScroll: true });
+          if (calm.matches) return scrollTo(0, 0);
+          if (html.classList.contains('is-rewinding')) return;
+          html.classList.add('is-rewinding');
+          const started = performance.now();
+          scrollTo({ top: 0, behavior: 'smooth' });
+          const watch = () => {
+            const elapsed = performance.now() - started;
+            if ((scrollY <= 0 && elapsed > 900) || elapsed > 5000) html.classList.remove('is-rewinding');
+            else requestAnimationFrame(watch);
+          };
+          requestAnimationFrame(watch);
+        };
+
+        document.querySelector('[data-rewind]')?.addEventListener('click', rewind);
+
+        let typed = '';
+        addEventListener('keydown', (event) => {
+          if (event.key.length !== 1 || event.metaKey || event.ctrlKey || event.altKey) return;
+          typed = (typed + event.key.toLowerCase()).slice(-3);
+          if (typed === 'rew') rewind();
+        });
+      }
+    </script>
+  </body>
+</html>

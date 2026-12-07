@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="No signal (404) | Particalmist" description="This page does not exist." noindex chrome={false}>
+  <div class="nosignal">
+    <div class="bars" aria-hidden="true">
+      <div class="bars__main"></div>
+      <div class="bars__mid"></div>
+      <div class="bars__low"></div>
+    </div>
+    <div class="nosignal__osd">
+      <p class="osd osd--signal">CH -- <span>404</span></p>
+      <h1 class="display glitch" data-text="No signal">No signal</h1>
+      <p>Nothing is recorded at this address.</p>
+      <a class="btn" href="/"><i class="glyph glyph--rew" aria-hidden="true"></i>Back to CH 01</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .nosignal {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: var(--gutter);
+  }
+
+  /* Color bars. The one place the palette is allowed more than one signal color. */
+  .bars {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-rows: 67fr 8fr 25fr;
+  }
+
+  .bars__main {
+    background: linear-gradient(
+      90deg,
+      #c0c0c0 0 14.286%,
+      #c0c000 14.286% 28.571%,
+      #00c0c0 28.571% 42.857%,
+      #00c000 42.857% 57.143%,
+      #c000c0 57.143% 71.429%,
+      #c00000 71.429% 85.714%,
+      #0000c0 85.714%
+    );
+  }
+
+  .bars__mid {
+    background: linear-gradient(
+      90deg,
+      #0000c0 0 14.286%,
+      #131313 14.286% 28.571%,
+      #c000c0 28.571% 42.857%,
+      #131313 42.857% 57.143%,
+      #00c0c0 57.143% 71.429%,
+      #131313 71.429% 85.714%,
+      #c0c0c0 85.714%
+    );
+  }
+
+  .bars__low {
+    background: linear-gradient(
+      90deg,
+      #00214c 0 17.857%,
+      #ffffff 17.857% 35.714%,
+      #32006a 35.714% 53.571%,
+      #131313 53.571% 71.429%,
+      #090909 71.429% 76.19%,
+      #131313 76.19% 80.952%,
+      #1d1d1d 80.952% 85.714%,
+      #131313 85.714%
+    );
+  }
+
+  .nosignal__osd {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: 1.1rem;
+    width: min(100%, 31rem);
+    padding: clamp(1.25rem, 5vw, 2.25rem);
+    border: 1px solid var(--edge);
+    background: var(--tape-black);
+    box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--tape-black) 55%, transparent);
+  }
+
+  .nosignal__osd .osd {
+    display: inline-flex;
+    gap: 0.7em;
+  }
+
+  .nosignal__osd h1 {
+    font-size: clamp(3.75rem, 19vw, 7rem);
+  }
+</style>

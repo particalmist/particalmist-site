@@ -1,0 +1,1074 @@
+/* ==========================================================================
+   PARTICALMIST · GLOBAL STYLES
+   Mobile first. Fonts and colors come from tokens.css.
+   All motion sits inside the prefers-reduced-motion block at the bottom.
+   ========================================================================== */
+
+/* ---------- Base --------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--tape-black);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--deck-h) + 0.75rem);
+}
+
+body {
+  margin: 0;
+  background: var(--tape-black);
+  color: var(--phosphor);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scanlines: one static layer over the whole picture. Faint by design. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.03) 0 1px,
+    transparent 1px 2px,
+    rgb(0 0 0 / 0.18) 2px 3px
+  );
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+/* role="list" is deliberate: Safari drops list semantics for screen readers
+   once list-style is none, and the role puts them back. */
+ul[role='list'],
+ol[role='list'] {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: var(--signal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--tape-black);
+}
+
+/* ---------- Utilities ---------------------------------------------------- */
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wide));
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  top: -5rem;
+  left: var(--gutter);
+  z-index: 50;
+  padding: 0.6rem 0.9rem 0.5rem;
+  background: var(--signal);
+  color: var(--tape-black);
+  font-family: var(--font-osd);
+  font-size: var(--text-osd);
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 0.5rem;
+}
+
+/* OSD: the on-screen-display voice. Labels only. */
+.osd {
+  font-family: var(--font-osd);
+  font-size: var(--text-osd);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.osd--signal {
+  color: var(--signal);
+  text-shadow: 0 0 0.7em var(--signal-glow);
+}
+
+/* Display headings: OSD mono with a slight chromatic fringe. */
+.display {
+  --fringe-size: max(1px, 0.014em);
+  font-family: var(--font-osd);
+  font-weight: 400;
+  line-height: 0.84;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-shadow:
+    calc(var(--fringe-size) * -1) 0 color-mix(in srgb, var(--fringe-warm) var(--fringe-alpha), transparent),
+    var(--fringe-size) 0 color-mix(in srgb, var(--fringe-cool) var(--fringe-alpha), transparent);
+}
+
+/* Transport glyphs drawn in CSS, so they never fall back to emoji. */
+.glyph {
+  display: inline-block;
+  flex: none;
+  width: 0.5em;
+  height: 0.56em;
+  background: currentColor;
+}
+
+.glyph--play {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.glyph--ff,
+.glyph--rew {
+  width: 0.92em;
+}
+
+.glyph--ff {
+  clip-path: polygon(0 0, 50% 50%, 50% 0, 100% 50%, 50% 100%, 50% 50%, 0 100%);
+}
+
+.glyph--rew {
+  clip-path: polygon(100% 0, 50% 50%, 50% 0, 0 50%, 50% 100%, 50% 50%, 100% 100%);
+}
+
+.glyph--stop {
+  height: 0.5em;
+}
+
+.glyph--rec {
+  height: 0.5em;
+  border-radius: 50%;
+}
+
+/* Unfilled placeholder. Loud on purpose so it cannot ship unnoticed. */
+.todo {
+  padding-inline: 0.3em;
+  border: 1px dashed currentColor;
+  color: var(--signal);
+  font-family: var(--font-osd);
+  font-size: 1.1em;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 3rem;
+  padding: 0.55rem 1.1rem 0.5rem;
+  border: 1px solid var(--signal);
+  border-radius: 2px;
+  background: var(--signal);
+  color: var(--tape-black);
+  font-family: var(--font-osd);
+  font-size: 1.375rem;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.btn:hover {
+  border-color: var(--phosphor);
+  background: var(--phosphor);
+  color: var(--tape-black);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--signal);
+}
+
+/* ---------- Deck: sticky OSD bar ----------------------------------------- */
+.deck {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--edge);
+  background: color-mix(in srgb, var(--tape-black) 90%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.deck__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: var(--deck-h);
+}
+
+.deck__id,
+.channels a {
+  font-family: var(--font-osd);
+  font-size: clamp(1rem, 4.6vw, 1.25rem);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.deck__id {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.deck__brand {
+  text-decoration: none;
+}
+
+.deck__osd {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--signal);
+  text-shadow: 0 0 0.7em var(--signal-glow);
+  white-space: nowrap;
+}
+
+.deck__mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-width: 2.9em;
+}
+
+.deck[data-mode='ff'] .deck__glyph {
+  width: 0.92em;
+  clip-path: polygon(0 0, 50% 50%, 50% 0, 100% 50%, 50% 100%, 50% 50%, 0 100%);
+}
+
+.deck[data-mode='rew'] .deck__glyph {
+  width: 0.92em;
+  clip-path: polygon(100% 0, 50% 50%, 50% 0, 0 50%, 50% 100%, 50% 50%, 100% 100%);
+}
+
+.channels ul {
+  display: flex;
+  gap: clamp(0.75rem, 3.6vw, 2rem);
+}
+
+.channels a {
+  display: grid;
+  align-content: center;
+  gap: 0.2rem;
+  min-height: var(--deck-h);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.channels__no {
+  color: var(--phosphor-dim);
+}
+
+.channels a:hover,
+.channels a[aria-current],
+.channels a[aria-current] .channels__no {
+  color: var(--signal);
+}
+
+/* ---------- Hero --------------------------------------------------------- */
+.hero {
+  position: relative;
+  overflow: clip;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(85% 55% at 10% 28%, color-mix(in srgb, var(--signal) 11%, transparent), transparent 72%);
+}
+
+/* Like a title card: OSD labels in the top corners, the copy in the lower part. */
+.hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: min(100svh - var(--deck-h), 38rem);
+  padding-block: clamp(1rem, 4vw, 1.75rem) clamp(2.75rem, 9vh, 5rem);
+}
+
+.hero__osd {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: clamp(2rem, 8vw, 3.5rem);
+}
+
+.hero__body {
+  align-self: end;
+}
+
+.hero__wordmark {
+  margin-inline-start: -0.02em;
+  font-size: clamp(3.3rem, 18.4vw, 14.5rem);
+  white-space: nowrap;
+}
+
+/* Counter rail: tick marks, like the scale on a tape counter. */
+.hero__rail {
+  height: 0.55rem;
+  margin-block: clamp(1rem, 3.5vw, 1.75rem) clamp(1.25rem, 4vw, 2.25rem);
+  border-bottom: 1px solid var(--edge);
+  background: repeating-linear-gradient(90deg, var(--edge) 0 1px, transparent 1px 0.75rem);
+}
+
+.hero__title {
+  max-width: 27ch;
+  font-size: clamp(1.5rem, 1.02rem + 2.3vw, 2.875rem);
+  font-weight: 600;
+  line-height: 1.17;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.hero__lede {
+  max-width: 48ch;
+  margin-top: 1.1rem;
+  color: var(--phosphor-dim);
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* Head-switching noise: the torn strip at the bottom of a VHS frame. Static. */
+.hero__noise {
+  position: absolute;
+  inset: auto -2rem 0;
+  height: 9px;
+  opacity: 0.5;
+  transform: skewX(-24deg);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, var(--phosphor) 7px 19px, transparent 19px 31px, var(--phosphor) 31px 34px, transparent 34px 57px) 13px 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--phosphor) 0 23px, transparent 23px 41px, var(--phosphor) 41px 45px, transparent 45px 83px) -9px 3px / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 11px, var(--phosphor) 11px 16px, transparent 16px 67px) 4px 6px / 100% 2px no-repeat;
+}
+
+/* ---------- Sections ----------------------------------------------------- */
+.section {
+  position: relative;
+  padding-block: var(--space-section);
+  border-top: 1px solid var(--edge);
+}
+
+.section__grid {
+  display: grid;
+  gap: clamp(1.75rem, 6vw, 4rem);
+}
+
+.section__head {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.9rem;
+  overflow: clip;
+}
+
+.section__ch {
+  display: inline-flex;
+  gap: 0.7em;
+}
+
+.section__title {
+  font-size: clamp(2.9rem, 12.5vw, 5.25rem);
+}
+
+.section__intro {
+  max-width: 44ch;
+  color: var(--phosphor-dim);
+}
+
+.section__body {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.section__body > p {
+  max-width: 58ch;
+}
+
+/* ---------- Archive: shelf, tapes, empty slots --------------------------- */
+.shelf {
+  display: grid;
+  gap: 0.625rem;
+  padding: 0.625rem;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: linear-gradient(to bottom, var(--shell), var(--tape-black));
+}
+
+.tape {
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  background: linear-gradient(to bottom, var(--shell-lit), var(--shell));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);
+}
+
+/* The spine. The paper label is painted by ::before so the summary keeps
+   valid children: a heading plus plain spans. On narrow screens the date
+   takes its own row, so a long name or date never collides. */
+.tape__spine {
+  --lp: 0.7rem;
+  --stripe: 0.5rem;
+  --label-inset: calc(var(--lp) + var(--stripe));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    'catalog status transport'
+    'name    name   transport'
+    'blurb   blurb  transport'
+    'date    date   transport';
+  align-items: center;
+  padding: 0.5rem;
+  border-radius: 3px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tape__spine::-webkit-details-marker {
+  display: none;
+}
+
+.tape__spine::before {
+  content: '';
+  grid-area: 1 / 1 / -1 / 3;
+  align-self: stretch;
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, var(--signal) 0 var(--stripe), transparent var(--stripe)),
+    var(--phosphor);
+}
+
+.tape__spine > * {
+  position: relative;
+}
+
+.tape__catalog,
+.tape__status,
+.tape__date {
+  color: var(--tape-black);
+  font-family: var(--font-osd);
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tape__catalog {
+  grid-area: catalog;
+  padding: var(--lp) 0 0 var(--label-inset);
+}
+
+.tape__status {
+  grid-area: status;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: var(--lp) var(--lp) 0 0.75rem;
+}
+
+.tape__status .glyph {
+  background: var(--signal);
+  box-shadow: 0 0 0 2px var(--tape-black);
+}
+
+.tape__name {
+  grid-area: name;
+  padding: 0.2rem var(--lp) 0 var(--label-inset);
+  color: var(--tape-black);
+  font-family: var(--font-osd);
+  font-size: clamp(2.5rem, 10.5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.tape__blurb {
+  grid-area: blurb;
+  padding: 0.35rem var(--lp) 0 var(--label-inset);
+  color: color-mix(in srgb, var(--tape-black) 88%, var(--phosphor));
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.tape__date {
+  grid-area: date;
+  justify-self: start;
+  padding: 0.5rem var(--lp) var(--lp) var(--label-inset);
+}
+
+.tape__date .todo {
+  color: inherit;
+}
+
+.tape__transport {
+  grid-area: transport;
+  padding-inline: 0.85rem 0.4rem;
+  color: var(--signal);
+  font-family: var(--font-osd);
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 0 0.7em var(--signal-glow);
+}
+
+.tape__transport span {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+}
+
+.tape[open] .tape__play,
+.tape:not([open]) .tape__stop {
+  display: none;
+}
+
+.tape__playback {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  padding: 1rem 0.9rem 1.15rem;
+  border-top: 1px dashed var(--edge);
+}
+
+.tape__playback p {
+  max-width: 60ch;
+}
+
+.tape__osd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.slot-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding-inline: 1rem;
+  border: 1px dashed color-mix(in srgb, var(--phosphor) 30%, transparent);
+  border-radius: 3px;
+  background: repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb, var(--phosphor) 3%, transparent) 10px 20px);
+  color: var(--phosphor-dim);
+}
+
+/* ---------- Custom work -------------------------------------------------- */
+.lines {
+  counter-reset: line;
+}
+
+.lines li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 1.05rem;
+  border-top: 1px solid var(--edge);
+  font-size: clamp(1.0625rem, 1rem + 0.45vw, 1.25rem);
+  line-height: 1.45;
+}
+
+.lines li:last-child {
+  border-bottom: 1px solid var(--edge);
+}
+
+.lines li::before {
+  counter-increment: line;
+  content: counter(line, decimal-leading-zero);
+  color: var(--signal);
+  font-family: var(--font-osd);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-shadow: 0 0 0.7em var(--signal-glow);
+}
+
+/* ---------- The lab ------------------------------------------------------ */
+.crew {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: 0.625rem;
+}
+
+.crew li {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--edge);
+  border-left: 0.3rem solid var(--signal);
+  border-radius: 3px;
+  background: var(--shell);
+}
+
+.crew__role {
+  color: var(--phosphor-dim);
+}
+
+.crew__name {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* ---------- Contact ------------------------------------------------------ */
+.rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.contact__mail {
+  justify-self: start;
+  max-width: 100%;
+  color: var(--signal);
+  font-family: var(--font-osd);
+  font-size: clamp(1.75rem, 7.2vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 2px;
+  text-shadow: 0 0 0.7em var(--signal-glow);
+}
+
+.contact__mail:hover {
+  color: var(--phosphor);
+}
+
+.contact__mail.todo {
+  padding: 0.15em 0.3em;
+  font-size: clamp(1.5rem, 6.2vw, 3rem);
+  white-space: normal;
+}
+
+/* ---------- Footer ------------------------------------------------------- */
+.eject {
+  padding-block: 2.5rem 3.5rem;
+  border-top: 1px solid var(--edge);
+}
+
+.eject__inner {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+.eject__stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--phosphor-dim);
+}
+
+/* The rental-shop sticker. Also the easter egg: it rewinds the page. */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.95rem 0.45rem;
+  border-radius: 2px;
+  background: var(--phosphor);
+  box-shadow: 3px 3px 0 var(--signal);
+  color: var(--tape-black);
+  font-family: var(--font-osd);
+  font-size: 1.375rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  rotate: -2deg;
+}
+
+.sticker:hover {
+  color: var(--tape-black);
+  rotate: 1deg;
+}
+
+.eject__legal {
+  color: var(--phosphor-dim);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Rewind overlay (easter egg) ---------------------------------- */
+.rewind {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  visibility: hidden;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--tape-black) 40%, transparent);
+}
+
+.is-rewinding .rewind {
+  visibility: visible;
+}
+
+.rewind::before,
+.rewind::after {
+  content: '';
+  position: absolute;
+  inset: -40% 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 9%,
+    color-mix(in srgb, var(--phosphor) 18%, transparent) 9% 10.5%,
+    transparent 10.5% 23%,
+    color-mix(in srgb, var(--phosphor) 9%, transparent) 23% 23.6%,
+    transparent 23.6% 31%
+  );
+}
+
+.rewind::after {
+  opacity: 0.6;
+}
+
+.rewind__osd {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  font-size: clamp(3.75rem, 21vw, 10rem);
+}
+
+/* ---------- Wider screens ------------------------------------------------ */
+@media (max-width: 22.4rem) {
+  /* Very narrow phones: the transport glyph alone carries the mode. */
+  .deck__mode {
+    min-width: 0;
+  }
+
+  .deck__mode > span {
+    display: none;
+  }
+}
+
+@media (min-width: 30rem) {
+  .tape__spine {
+    grid-template-areas:
+      'catalog status transport'
+      'name    date   transport'
+      'blurb   blurb  transport';
+  }
+
+  .tape__blurb {
+    padding-bottom: var(--lp);
+  }
+
+  .tape__date {
+    justify-self: end;
+    padding: 0 var(--lp) 0 0.75rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --text-body: 1.125rem;
+    --deck-h: 3.25rem;
+  }
+
+  .deck__id {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .hero__inner {
+    min-height: min(100svh - var(--deck-h), 46rem);
+  }
+
+  .tape__spine {
+    --lp: 0.85rem;
+    padding: 0.6rem;
+  }
+
+  .tape__playback {
+    padding: 1.25rem 1.45rem 1.5rem;
+  }
+
+  .eject__inner {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  .eject__legal {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 62rem) {
+  .channels a {
+    grid-auto-flow: column;
+    gap: 0.55em;
+  }
+
+  .section__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  .section__head {
+    position: sticky;
+    top: calc(var(--deck-h) + 2rem);
+  }
+}
+
+/* ---------- Motion -------------------------------------------------------
+   Everything that moves lives here, so reduced-motion visitors get a still
+   picture. The tracking glitch runs on hover and when a section tunes in.
+   It only touches OSD labels and display headings, never body text.
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Sliced, offset copies of the heading text. */
+  .glitch {
+    position: relative;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    content: attr(data-text) / '';
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    opacity: 0;
+    pointer-events: none;
+    text-shadow: none;
+  }
+
+  .glitch::before {
+    color: var(--fringe-cool);
+  }
+
+  .glitch::after {
+    color: var(--fringe-warm);
+  }
+
+  :is(.glitch:hover, a:hover .glitch, summary:hover .glitch, .is-tuning .glitch) {
+    animation: jolt 0.42s steps(1, end);
+  }
+
+  :is(.glitch:hover, a:hover .glitch, summary:hover .glitch, .is-tuning .glitch)::before {
+    animation: slice-a 0.42s steps(1, end);
+  }
+
+  :is(.glitch:hover, a:hover .glitch, summary:hover .glitch, .is-tuning .glitch)::after {
+    animation: slice-b 0.42s steps(1, end);
+  }
+
+  /* Tracking band that crosses a section heading as the section tunes in. */
+  .section__head::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 5px, color-mix(in srgb, var(--phosphor) 30%, transparent) 5px 6px, transparent 6px 13px),
+      linear-gradient(to bottom, transparent, color-mix(in srgb, var(--phosphor) 42%, transparent) 45% 55%, transparent);
+  }
+
+  .is-tuning .section__head::after {
+    animation: band 0.55s linear;
+  }
+
+  /* Tape opens with a ratchet, then the playback label jolts once. */
+  .tape::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.3s steps(7, end),
+      content-visibility 0.3s allow-discrete;
+  }
+
+  .tape[open]::details-content {
+    block-size: auto;
+  }
+
+  .tape[open] .tape__osd {
+    animation: jolt 0.42s steps(1, end);
+  }
+
+  /* A closed tape slides a little out of the shelf under the pointer. */
+  .tape {
+    transition: translate 0.12s steps(2, end);
+  }
+
+  .tape:not([open]):hover {
+    translate: 0.3rem 0;
+  }
+
+  .rec .glyph {
+    animation: blink 1.4s steps(1, end) infinite;
+  }
+
+  .sticker {
+    transition: rotate 0.12s steps(2, end);
+  }
+
+  .is-rewinding .rewind::before {
+    animation: rewind-bars 0.45s linear infinite;
+  }
+
+  .is-rewinding .rewind::after {
+    animation: rewind-bars 0.7s linear infinite reverse;
+  }
+
+  .is-rewinding .rewind__osd {
+    animation: blink 0.5s steps(1, end) infinite;
+  }
+}
+
+@keyframes jolt {
+  0% {
+    transform: translate3d(0.035em, 0, 0) skewX(-5deg);
+  }
+  25% {
+    transform: translate3d(-0.025em, 0, 0) skewX(3deg);
+  }
+  50% {
+    transform: translate3d(0.012em, 0, 0) skewX(-1deg);
+  }
+  75%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes slice-a {
+  0% {
+    opacity: 1;
+    clip-path: inset(6% 0 70% 0);
+    transform: translate3d(-0.07em, 0, 0);
+  }
+  20% {
+    opacity: 1;
+    clip-path: inset(56% 0 18% 0);
+    transform: translate3d(0.06em, 0, 0);
+  }
+  40% {
+    opacity: 1;
+    clip-path: inset(30% 0 50% 0);
+    transform: translate3d(-0.04em, 0, 0);
+  }
+  60% {
+    opacity: 1;
+    clip-path: inset(78% 0 4% 0);
+    transform: translate3d(0.05em, 0, 0);
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes slice-b {
+  0% {
+    opacity: 1;
+    clip-path: inset(62% 0 14% 0);
+    transform: translate3d(0.06em, 0, 0);
+  }
+  20% {
+    opacity: 1;
+    clip-path: inset(12% 0 66% 0);
+    transform: translate3d(-0.05em, 0, 0);
+  }
+  40% {
+    opacity: 1;
+    clip-path: inset(70% 0 8% 0);
+    transform: translate3d(0.03em, 0, 0);
+  }
+  60% {
+    opacity: 1;
+    clip-path: inset(38% 0 40% 0);
+    transform: translate3d(-0.06em, 0, 0);
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes band {
+  0% {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(16rem);
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes rewind-bars {
+  to {
+    transform: translateY(31%);
+  }
+}
