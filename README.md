@@ -49,10 +49,20 @@ them are filled, so search engines do not list it with TODO text in it.
 - [ ] Contact email: `site.email` in `src/data/site.ts`
 - [ ] Date on the Nitruz spine label: `tapes[0].date` in `src/data/site.ts`
 - [ ] Confirm the four custom-work lines: `customWork` in `src/data/site.ts`
-- [ ] Confirm the production domain: `site` in `astro.config.mjs`
 
 Founders, email and location are left out of the JSON-LD until they are filled
 in.
+
+## Publishing
+
+The site is served at particalmist.com by GitHub Pages from this repo. Every
+push to `main` runs `.github/workflows/deploy.yml`, which builds the site and
+publishes it. There is no separate deploy step, so treat a push to `main` as a
+release.
+
+The domain is attached under Settings, Pages, Custom domain. Its DNS lives at
+the registrar: `A` records for `@` pointing at GitHub Pages, and a `CNAME` for
+`www` pointing at `particalmist.github.io`.
 
 ## Design rules
 
