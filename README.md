@@ -38,10 +38,11 @@ Its output is committed, so a normal build does not need it.
 To add a product, add an object to `tapes` in `src/data/site.ts` and remove one
 number from `emptySlots`.
 
-## TODO before launch
+## Placeholders still open
 
 Each placeholder shows in a dashed box on the page, and the build prints a
-warning while any are open.
+warning while any are open. The page also ships with `noindex` until all of
+them are filled, so search engines do not list it with TODO text in it.
 
 - [ ] Location: `site.location` in `src/data/site.ts`
 - [ ] Founder names: `site.founders` in `src/data/site.ts`

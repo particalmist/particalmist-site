@@ -5,12 +5,16 @@ import Tape from '../components/Tape.astro';
 import Todo from '../components/Todo.astro';
 import { site, tapes, emptySlots, customWork, openTodos, isTodo } from '../data/site';
 
-if (openTodos.length) {
-  console.warn(`\n[particalmist] TODO placeholders still open: ${openTodos.join(', ')}. Fill them in src/data/site.ts.\n`);
+// While any placeholder is open the page ships with noindex, so a search
+// engine never lists it with TODO text in it.
+const holdIndexing = openTodos.length > 0;
+
+if (holdIndexing) {
+  console.warn(`\n[particalmist] TODO placeholders still open: ${openTodos.join(', ')}. Fill them in src/data/site.ts. Until then the page ships with noindex.\n`);
 }
 ---
 
-<Base>
+<Base noindex={holdIndexing}>
   <!-- 1. Hero -->
   <section class="hero" id="top" data-tune aria-labelledby="hero-title">
     <div class="wrap hero__inner">
