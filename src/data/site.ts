@@ -11,18 +11,17 @@ export const isTodo = (value: string): boolean => value.startsWith('TODO');
 export const site = {
   name: 'Particalmist',
   legalName: 'Particalmist LLC',
-  title: 'Particalmist LLC | Software studio for auto dealerships',
+  title: 'Particalmist LLC | Software products and solutions',
   description:
-    'Particalmist LLC is a two-person software studio. We build and run our own products, including Nitruz, and build custom software for auto dealerships.',
+    'Particalmist LLC is a software company that makes products and software solutions, including Nitruz, AI vehicle photography for dealerships.',
 
-  // TODO: where the studio is based, for example "City, State".
-  location: 'TODO: LOCATION',
+  founders: [
+    { name: 'Jase Sancrainte', role: 'Founder' },
+    { name: 'Jon Plumb', role: 'Co-Founder' },
+  ],
 
-  // TODO: the two founder names.
-  founders: ['TODO: FOUNDER NAME 1', 'TODO: FOUNDER NAME 2'],
-
-  // TODO: the contact address. The contact section links to it with mailto.
-  email: 'TODO-EMAIL@example.com',
+  // The contact section links to this with mailto. Same address as nitruz.com.
+  email: 'jasesans@gmail.com',
 };
 
 export interface Tape {
@@ -48,8 +47,7 @@ export const tapes: Tape[] = [
     catalog: '001',
     name: 'Nitruz',
     status: 'Live',
-    // TODO: the date for the Nitruz spine label, for example its launch year.
-    date: 'TODO: DATE',
+    date: '2026',
     // Wording follows the title and description published on nitruz.com.
     blurb: 'AI vehicle photography for dealerships',
     body: [
@@ -63,22 +61,16 @@ export const tapes: Tape[] = [
 
 export const emptySlots: string[] = ['002', '003'];
 
-/**
- * TODO: confirm these lines. They were drafted from the project brief, which
- * says only that Particalmist builds custom software for auto dealerships.
- */
+/** What we build for other companies. */
 export const customWork: string[] = [
-  'Web apps and internal tools for auto dealerships.',
+  'Web apps and internal tools.',
   'AI photo and image workflows, like the one behind Nitruz.',
-  'Every build is designed, written and shipped by the same two people you talk to.',
+  'You talk directly to the people who design and build it.',
   'Tell us what slows your team down. We will tell you whether we can build the fix.',
 ];
 
 /** Every placeholder that is still open, for the build warning. */
 export const openTodos: string[] = [
-  ['location', site.location],
-  ['founder 1', site.founders[0]],
-  ['founder 2', site.founders[1]],
   ['email', site.email],
   ...tapes.map((tape) => [`tape ${tape.catalog} date`, tape.date]),
 ]
