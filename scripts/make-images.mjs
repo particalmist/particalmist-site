@@ -68,7 +68,7 @@ const card = el(
       el(
         'div',
         { marginTop: 30, maxWidth: 960, fontSize: 37, fontWeight: 600, lineHeight: 1.22, letterSpacing: -0.4 },
-        'A two-person software studio. Our own products and custom software for auto dealerships.',
+        'A software company that makes products and software solutions.',
       ),
     ]),
     row({ gap: 14, fontFamily: 'VT323', fontSize: 38, letterSpacing: 2 }, [
