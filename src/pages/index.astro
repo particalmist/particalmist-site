@@ -19,7 +19,10 @@ if (holdIndexing) {
     <div class="wrap hero__inner">
       <p class="hero__osd osd osd--signal" aria-hidden="true"><span>Lab archive</span><span>SP</span></p>
       <div class="hero__body">
-        <p class="hero__wordmark display glitch" data-text={site.name} aria-hidden="true">{site.name}</p>
+        <div class="hero__logo" aria-hidden="true">
+          <div class="hero__mark glitch" data-text=""><i class="hero__mark-face"></i></div>
+          <p class="hero__wordmark display glitch" data-text={site.name}>{site.name}</p>
+        </div>
         <div class="hero__rail" aria-hidden="true"></div>
         <h1 class="hero__title" id="hero-title">
           Particalmist is a software company that makes products and software solutions.
