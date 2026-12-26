@@ -343,6 +343,7 @@ a:hover {
 }
 
 .hero__mark {
+  position: relative;
   width: clamp(8.5rem, 20vw, 13rem);
   aspect-ratio: 1;
 }
@@ -356,7 +357,24 @@ a:hover {
   mask: url('../assets/head-mark.webp') center / contain no-repeat;
 }
 
-.hero__mark-face {
+/* The bolt hides behind the head logo. The motion block flashes it through. */
+.hero__bolt {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero__bolt-face::before,
+.hero__bolt::before,
+.hero__bolt::after {
+  background: currentColor;
+  -webkit-mask: url('../assets/bolt-mark.webp') center / contain no-repeat;
+  mask: url('../assets/bolt-mark.webp') center / contain no-repeat;
+}
+
+.hero__mark-face,
+.hero__bolt-face {
   display: block;
   height: 100%;
   filter:
@@ -364,7 +382,8 @@ a:hover {
     drop-shadow(var(--fringe-size) 0 color-mix(in srgb, var(--fringe-cool) var(--fringe-alpha), transparent));
 }
 
-.hero__mark-face::before {
+.hero__mark-face::before,
+.hero__bolt-face::before {
   content: '';
   display: block;
   height: 100%;
@@ -949,6 +968,37 @@ a:hover {
     animation: slice-b 0.42s steps(1, end);
   }
 
+  /* Every 8 seconds the bolt breaks through the head logo for under half a
+     second. One swap per cycle keeps it far below the 3 flashes a second limit. */
+  .hero__mark-face {
+    animation: head-drop 8s steps(1, end) -4s infinite;
+  }
+
+  .hero__bolt {
+    animation: bolt-flash 8s steps(1, end) -4s infinite;
+  }
+
+  .hero__bolt::before,
+  .hero__bolt::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__bolt::before {
+    color: var(--fringe-cool);
+    animation: bolt-slice-a 8s steps(1, end) -4s infinite;
+  }
+
+  .hero__bolt::after {
+    color: var(--fringe-warm);
+    animation: bolt-slice-b 8s steps(1, end) -4s infinite;
+  }
+
+  .hero__bolt-face {
+    animation: bolt-face 8s steps(1, end) -4s infinite;
+  }
+
   /* Tracking band that crosses a section heading as the section tunes in. */
   .section__head::after {
     content: '';
@@ -1026,6 +1076,138 @@ a:hover {
   75%,
   100% {
     transform: none;
+  }
+}
+
+/* The bolt flash. 1% is 80ms: slices tear in, the bolt holds, slices tear out. */
+@keyframes head-drop {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  92% {
+    opacity: 1;
+    transform: translate3d(0.035em, 0, 0) skewX(-5deg);
+  }
+  93% {
+    opacity: 0;
+    transform: none;
+  }
+  98% {
+    opacity: 1;
+    transform: translate3d(-0.025em, 0, 0) skewX(3deg);
+  }
+  99%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bolt-flash {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  93% {
+    opacity: 1;
+    transform: translate3d(-0.025em, 0, 0) skewX(3deg);
+  }
+  94% {
+    opacity: 1;
+    transform: translate3d(0.012em, 0, 0) skewX(-1deg);
+  }
+  95% {
+    opacity: 1;
+    transform: none;
+  }
+  99%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes bolt-face {
+  0% {
+    opacity: 0;
+  }
+  93% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes bolt-slice-a {
+  0% {
+    opacity: 0;
+  }
+  92% {
+    opacity: 1;
+    clip-path: inset(56% 0 18% 0);
+    transform: translate3d(0.06em, 0, 0);
+  }
+  93% {
+    opacity: 1;
+    clip-path: inset(6% 0 70% 0);
+    transform: translate3d(-0.07em, 0, 0);
+  }
+  94% {
+    opacity: 1;
+    clip-path: inset(30% 0 50% 0);
+    transform: translate3d(-0.04em, 0, 0);
+  }
+  95% {
+    opacity: 0;
+  }
+  98% {
+    opacity: 1;
+    clip-path: inset(78% 0 4% 0);
+    transform: translate3d(0.05em, 0, 0);
+  }
+  99%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes bolt-slice-b {
+  0% {
+    opacity: 0;
+  }
+  92% {
+    opacity: 1;
+    clip-path: inset(12% 0 66% 0);
+    transform: translate3d(-0.05em, 0, 0);
+  }
+  93% {
+    opacity: 1;
+    clip-path: inset(62% 0 14% 0);
+    transform: translate3d(0.06em, 0, 0);
+  }
+  94% {
+    opacity: 1;
+    clip-path: inset(70% 0 8% 0);
+    transform: translate3d(0.03em, 0, 0);
+  }
+  95% {
+    opacity: 0;
+  }
+  98% {
+    opacity: 1;
+    clip-path: inset(38% 0 40% 0);
+    transform: translate3d(-0.04em, 0, 0);
+  }
+  99%,
+  100% {
+    opacity: 0;
   }
 }
 
