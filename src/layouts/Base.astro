@@ -30,7 +30,6 @@ const channels = [
 ];
 
 // Organization data for search engines. Placeholders stay out until filled in.
-const founders = site.founders.filter((name) => !isTodo(name));
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -43,8 +42,7 @@ const schema = {
       logo: new URL('/icon-512.png', origin).href,
       description: site.description,
       ...(isTodo(site.email) ? {} : { email: site.email }),
-      ...(isTodo(site.location) ? {} : { address: { '@type': 'PostalAddress', addressLocality: site.location } }),
-      ...(founders.length ? { founder: founders.map((name) => ({ '@type': 'Person', name })) } : {}),
+      founder: site.founders.map(({ name, role }) => ({ '@type': 'Person', name, jobTitle: role })),
       brand: {
         '@type': 'Brand',
         name: 'Nitruz',
@@ -87,7 +85,7 @@ const schema = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Particalmist. A two-person software studio. Tape 001: Nitruz." />
+    <meta property="og:image:alt" content="Particalmist. A software company. Tape 001: Nitruz." />
     <meta name="twitter:card" content="summary_large_image" />
 
     {chrome && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
