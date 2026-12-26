@@ -1,6 +1,6 @@
 # Particalmist site
 
-Marketing site for Particalmist LLC. One page plus a 404, built with Astro
+Marketing site for Particalmist LLC. One main page, a merch page and a 404, built with Astro
 (static output) and plain CSS.
 
 The concept is a lab's VHS archive. Each product is a tape with a spine label,
@@ -32,11 +32,15 @@ Its output is committed, so a normal build does not need it.
 | Layout and effects | `src/styles/global.css` |
 | Head tags, JSON-LD, OSD bar, footer, scroll script | `src/layouts/Base.astro` |
 | The five page sections | `src/pages/index.astro` |
+| Merch page and its drawings | `src/pages/merch.astro` |
 | NO SIGNAL page | `src/pages/404.astro` |
 | Domain for canonical, sitemap, robots and Open Graph | `astro.config.mjs` |
 
 To add a product, add an object to `tapes` in `src/data/site.ts` and remove one
 number from `emptySlots`.
+
+To change the merch, edit `merch` in `src/data/site.ts`. An item with an `href`
+gets a buy button, and the page then shows up in search engines.
 
 ## Placeholders
 
