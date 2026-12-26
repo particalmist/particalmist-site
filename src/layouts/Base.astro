@@ -26,7 +26,7 @@ const year = new Date().getFullYear();
 const channels = [
   { no: '01', name: 'Archive', href: '#archive' },
   { no: '02', name: 'Lab', href: '#custom-work' },
-  { no: '03', name: 'Contact', href: '#contact' },
+  ...(site.email ? [{ no: '03', name: 'Contact', href: '#contact' }] : []),
 ];
 
 // Organization data for search engines. Placeholders stay out until filled in.
@@ -41,7 +41,7 @@ const schema = {
       url: home,
       logo: new URL('/icon-512.png', origin).href,
       description: site.description,
-      ...(isTodo(site.email) ? {} : { email: site.email }),
+      ...(!site.email || isTodo(site.email) ? {} : { email: site.email }),
       founder: site.founders.map(({ name, role }) => ({ '@type': 'Person', name, jobTitle: role })),
       brand: {
         '@type': 'Brand',
