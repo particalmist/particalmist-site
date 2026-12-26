@@ -23,10 +23,16 @@ const home = new URL('/', origin).href;
 const ogImage = new URL('/og.png', origin).href;
 const year = new Date().getFullYear();
 
+// Archive, Lab and Contact are sections of the home page. From any other page
+// their links go back there first.
+const onHome = Astro.url.pathname === '/';
+const homeSection = (id: string) => (onHome ? `#${id}` : `/#${id}`);
+
 const channels = [
-  { no: '01', name: 'Archive', href: '#archive' },
-  { no: '02', name: 'Lab', href: '#custom-work' },
-  ...(site.email ? [{ no: '03', name: 'Contact', href: '#contact' }] : []),
+  { no: '01', name: 'Archive', href: homeSection('archive') },
+  { no: '02', name: 'Lab', href: homeSection('custom-work') },
+  { no: '03', name: 'Merch', href: '/merch/' },
+  ...(site.email ? [{ no: '04', name: 'Contact', href: homeSection('contact') }] : []),
 ];
 
 // Organization data for search engines. Placeholders stay out until filled in.
@@ -98,7 +104,7 @@ const schema = {
           <header class="deck" data-deck data-mode="play">
             <div class="wrap deck__inner">
               <div class="deck__id">
-                <a class="deck__brand" href="#top">{site.name}</a>
+                <a class="deck__brand" href={onHome ? '#top' : '/'}>{site.name}</a>
                 <p class="deck__osd" aria-hidden="true">
                   <span class="deck__mode">
                     <span data-osd-mode>Play</span>

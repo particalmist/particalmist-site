@@ -1,0 +1,256 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { site, merch, merchTitle } from '../data/site';
+
+// Search engines are kept off this page until something can be bought here.
+const open = merch.some((item) => item.href);
+---
+
+<Base
+  title={merchTitle}
+  description={`Shirts and stickers from ${site.legalName}, with the head and the bolt on them.`}
+  noindex={!open}
+>
+  <!-- 1. Hero -->
+  <section class="hero" id="top" data-tune data-ch="03" aria-labelledby="merch-title">
+    <div class="wrap hero__inner">
+      <p class="hero__osd osd osd--signal" aria-hidden="true"><span>Tape 002</span><span>SP</span></p>
+      <div class="hero__body">
+        <div class="hero__logo merch-logo">
+          <div class="hero__mark glitch" data-text="" aria-hidden="true"><i class="hero__mark-face"></i><i class="hero__bolt"><i class="hero__bolt-face"></i></i></div>
+          <h1 class="hero__wordmark display glitch" id="merch-title" data-text={merchTitle}>{merchTitle}</h1>
+        </div>
+        <div class="hero__rail" aria-hidden="true"></div>
+        <p class="hero__title">Shirts and stickers with the head and the bolt on them.</p>
+        <p class="hero__lede">
+          {open ? 'Every item links to where you can buy it.' : 'Nothing is for sale yet. These are the first ideas.'}
+        </p>
+        <p class="hero__actions">
+          <a class="btn" href="#rack"><i class="glyph glyph--play" aria-hidden="true"></i>See the rack</a>
+          <a class="btn btn--ghost" href="/#archive"><i class="glyph glyph--rew" aria-hidden="true"></i>Back to the archive</a>
+        </p>
+      </div>
+    </div>
+    <div class="hero__noise" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2. The rack -->
+  <section class="section" id="rack" data-tune data-ch="03" aria-labelledby="rack-title">
+    <div class="wrap section__grid rack-grid">
+      <SectionHead ch="03" channel="Merch" title="The rack" id="rack-title">
+        These are drawings, not photos. An item gets a buy button once it is real.
+      </SectionHead>
+      <ul class="rack" role="list">
+        {
+          merch.map((item) => (
+            <li class="item">
+              <div class:list={['item__art', `item__art--${item.art}`]} aria-hidden="true">
+                {item.art === 'stickers' ? (
+                  <Fragment>
+                    <i class="disc disc--head"><i class="print print--head" /></i>
+                    <i class="disc disc--bolt"><i class="print print--bolt" /></i>
+                  </Fragment>
+                ) : (
+                  <Fragment>
+                    <svg class="tee" viewBox="0 0 200 184" focusable="false">
+                      <path d="M70 8C80 21 120 21 130 8L159 18 193 60 166 80 153 67V176H47V67L34 80 7 60 41 18Z" />
+                      <path class="tee__seam" d="M65 10C77 28 123 28 135 10M47 67V44M153 67V44" />
+                    </svg>
+                    <i class:list={['print', item.art === 'bolt-tee' ? 'print--bolt' : 'print--head']} />
+                  </Fragment>
+                )}
+              </div>
+              <div class="item__label">
+                <p class="item__line osd">
+                  <span>{item.catalog}</span>
+                  <span>{item.status}</span>
+                </p>
+                <h3 class="item__name glitch" data-text={item.name}>{item.name}</h3>
+                <p class="item__note">{item.note}</p>
+              </div>
+              {item.href && <a class="btn item__buy" href={item.href}>Buy the {item.name}</a>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* The title is almost twice as long as the home wordmark, so it is set smaller
+     to fill the same width. The logo keeps its size and shares the fringe. */
+  .merch-logo {
+    font-size: clamp(1.7rem, 9.7vw, 7.8rem);
+  }
+
+  /* One column, so three items fit side by side under the heading. */
+  .rack-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .rack {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0.625rem;
+    padding: 0.625rem;
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    background: linear-gradient(to bottom, var(--shell), var(--tape-black));
+  }
+
+  .item {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    background: linear-gradient(to bottom, var(--shell-lit), var(--shell));
+  }
+
+  .item__art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    overflow: clip;
+    font-size: 4rem;
+    background: radial-gradient(60% 60% at 50% 45%, color-mix(in srgb, var(--signal) 13%, transparent), transparent 75%);
+  }
+
+  .item__art > * {
+    grid-area: 1 / 1;
+  }
+
+  .tee {
+    height: 84%;
+    overflow: visible;
+    fill: #17171a;
+    stroke: color-mix(in srgb, var(--phosphor) 45%, var(--tape-black));
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .tee .tee__seam {
+    fill: none;
+    stroke-width: 1;
+  }
+
+  .item__art--bolt-tee .tee {
+    fill: var(--phosphor);
+    stroke: var(--phosphor);
+  }
+
+  .item__art--bolt-tee .tee__seam {
+    fill: none;
+    stroke: color-mix(in srgb, var(--tape-black) 35%, var(--phosphor));
+  }
+
+  /* The logos, printed. Same red and blue edges as the headings. */
+  .print {
+    --fringe-size: 1px;
+    display: block;
+    width: 24%;
+    aspect-ratio: 1;
+    margin-top: 4%;
+    color: var(--phosphor);
+    filter:
+      drop-shadow(calc(var(--fringe-size) * -1) 0 color-mix(in srgb, var(--fringe-warm) var(--fringe-alpha), transparent))
+      drop-shadow(var(--fringe-size) 0 color-mix(in srgb, var(--fringe-cool) var(--fringe-alpha), transparent));
+  }
+
+  .item__art--bolt-tee .print {
+    color: var(--tape-black);
+  }
+
+  .print::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background: currentColor;
+  }
+
+  .print--head::before {
+    -webkit-mask: url('../assets/head-mark.webp') center / contain no-repeat;
+    mask: url('../assets/head-mark.webp') center / contain no-repeat;
+  }
+
+  .print--bolt::before {
+    -webkit-mask: url('../assets/bolt-mark.webp') center / contain no-repeat;
+    mask: url('../assets/bolt-mark.webp') center / contain no-repeat;
+  }
+
+  .disc {
+    display: grid;
+    place-items: center;
+    width: 40%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--tape-black);
+    box-shadow:
+      0 0 0 5px var(--phosphor),
+      0 0.6rem 1.4rem rgb(0 0 0 / 0.6);
+  }
+
+  .disc .print {
+    width: 94%;
+    margin: 0;
+  }
+
+  .disc--head {
+    translate: -46% -9%;
+    rotate: -9deg;
+  }
+
+  .disc--bolt {
+    translate: 46% 9%;
+    rotate: 8deg;
+  }
+
+  /* Paper label, like the one on a tape spine. */
+  .item__label {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    margin: 0 0.5rem 0.5rem;
+    padding: 0.7rem 0.8rem 0.8rem 1.2rem;
+    border-radius: 2px;
+    background:
+      linear-gradient(90deg, var(--signal) 0 0.5rem, transparent 0.5rem),
+      var(--phosphor);
+    color: var(--tape-black);
+  }
+
+  .item__line {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .item__name {
+    font-family: var(--font-osd);
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 0.86;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .item__note {
+    color: color-mix(in srgb, var(--tape-black) 88%, var(--phosphor));
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .item__buy {
+    justify-content: center;
+    margin: 0 0.5rem 0.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .item:hover .print {
+      animation: jolt 0.42s steps(1, end);
+    }
+  }
+</style>
