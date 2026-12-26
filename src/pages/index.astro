@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Tape from '../components/Tape.astro';
-import Todo from '../components/Todo.astro';
 import { site, tapes, emptySlots, customWork, openTodos, isTodo } from '../data/site';
 
 // While any placeholder is open the page ships with noindex, so a search
@@ -23,12 +22,10 @@ if (holdIndexing) {
         <p class="hero__wordmark display glitch" data-text={site.name} aria-hidden="true">{site.name}</p>
         <div class="hero__rail" aria-hidden="true"></div>
         <h1 class="hero__title" id="hero-title">
-          Particalmist is a two-person software studio that builds its own products and custom software for auto
-          dealerships.
+          Particalmist is a software company that makes products and software solutions.
         </h1>
         <p class="hero__lede">
-          We work from <Todo value={site.location} />. One product is live: Nitruz, AI vehicle photography for
-          dealerships.
+          One product is live: Nitruz, AI vehicle photography for dealerships.
         </p>
         <p class="hero__actions">
           <a class="btn" href="#archive"><i class="glyph glyph--play" aria-hidden="true"></i>Open the archive</a>
@@ -68,7 +65,7 @@ if (holdIndexing) {
   <!-- 3. Custom work -->
   <section class="section" id="custom-work" data-tune data-ch="02" aria-labelledby="custom-work-title">
     <div class="wrap section__grid">
-      <SectionHead ch="02" channel="Lab" title="Custom software for dealerships" id="custom-work-title" />
+      <SectionHead ch="02" channel="Lab" title="Software solutions" id="custom-work-title" />
       <ol class="lines" role="list">
         {customWork.map((line) => <li>{line}</li>)}
       </ol>
@@ -81,17 +78,14 @@ if (holdIndexing) {
       <SectionHead ch="02" channel="Lab" title="The lab" id="lab-title" />
       <div class="section__body">
         <p>
-          {site.legalName} is a two-person studio in <Todo value={site.location} />. We build and run our own products,
-          and we build custom software for auto dealerships.
+          {site.legalName} is a software company. We make our own products, and we build software solutions.
         </p>
         <ul class="crew" role="list">
           {
-            site.founders.map((name, index) => (
+            site.founders.map(({ name, role }) => (
               <li>
-                <span class="crew__role osd">Founder {String(index + 1).padStart(2, '0')}</span>
-                <span class="crew__name">
-                  <Todo value={name} />
-                </span>
+                <span class="crew__role osd">{role}</span>
+                <span class="crew__name">{name}</span>
               </li>
             ))
           }
@@ -106,7 +100,7 @@ if (holdIndexing) {
       <SectionHead ch="03" channel="Contact" title="Contact" id="contact-title" />
       <div class="section__body">
         <p class="rec osd osd--signal" aria-hidden="true"><i class="glyph glyph--rec"></i>Rec</p>
-        <p>Email is the one way to reach us. Ask about Nitruz, or tell us what you need built for your dealership.</p>
+        <p>Email is the one way to reach us. Ask about Nitruz, or tell us what you need built.</p>
         <a class:list={['contact__mail', { todo: isTodo(site.email) }]} href={`mailto:${site.email}`}>{site.email}</a>
       </div>
     </div>
