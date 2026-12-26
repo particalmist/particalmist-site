@@ -20,8 +20,9 @@ export const site = {
     { name: 'Jon Plumb', role: 'Co-Founder' },
   ],
 
-  // The contact section links to this with mailto. Same address as nitruz.com.
-  email: 'jasesans@gmail.com',
+  // Contact email. While this is empty, the contact section, its menu link and
+  // its button stay off the page. Add an address here to bring them back.
+  email: '',
 };
 
 export interface Tape {
