@@ -38,20 +38,11 @@ Its output is committed, so a normal build does not need it.
 To add a product, add an object to `tapes` in `src/data/site.ts` and remove one
 number from `emptySlots`.
 
-## Placeholders still open
+## Placeholders
 
-Each placeholder shows in a dashed box on the page, and the build prints a
-warning while any are open. The page also ships with `noindex` until all of
-them are filled, so search engines do not list it with TODO text in it.
-
-- [ ] Location: `site.location` in `src/data/site.ts`
-- [ ] Founder names: `site.founders` in `src/data/site.ts`
-- [ ] Contact email: `site.email` in `src/data/site.ts`
-- [ ] Date on the Nitruz spine label: `tapes[0].date` in `src/data/site.ts`
-- [ ] Confirm the four custom-work lines: `customWork` in `src/data/site.ts`
-
-Founders, email and location are left out of the JSON-LD until they are filled
-in.
+None are open. If a value in `src/data/site.ts` starts with `TODO`, the page
+shows it in a dashed box, the build prints a warning, and the page ships with
+`noindex` until it is filled in.
 
 ## Publishing
 
