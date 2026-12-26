@@ -325,16 +325,53 @@ a:hover {
 .hero__osd {
   display: flex;
   justify-content: space-between;
-  margin-bottom: clamp(2rem, 8vw, 3.5rem);
 }
 
 .hero__body {
   align-self: end;
 }
 
+/* The head logo, centered over the wordmark. Both share one font size, so the
+   fringe and the glitch, which are set in em, move by the same distance. */
+.hero__logo {
+  --fringe-size: max(1px, 0.014em);
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  width: fit-content;
+  font-size: clamp(3.3rem, 18.4vw, 14.5rem);
+}
+
+.hero__mark {
+  width: clamp(8.5rem, 20vw, 13rem);
+  aspect-ratio: 1;
+}
+
+/* The logo file is a mask, so its lines take the page's own colors. */
+.hero__mark-face::before,
+.hero__mark.glitch::before,
+.hero__mark.glitch::after {
+  background: currentColor;
+  -webkit-mask: url('../assets/head-mark.webp') center / contain no-repeat;
+  mask: url('../assets/head-mark.webp') center / contain no-repeat;
+}
+
+.hero__mark-face {
+  display: block;
+  height: 100%;
+  filter:
+    drop-shadow(calc(var(--fringe-size) * -1) 0 color-mix(in srgb, var(--fringe-warm) var(--fringe-alpha), transparent))
+    drop-shadow(var(--fringe-size) 0 color-mix(in srgb, var(--fringe-cool) var(--fringe-alpha), transparent));
+}
+
+.hero__mark-face::before {
+  content: '';
+  display: block;
+  height: 100%;
+}
+
 .hero__wordmark {
   margin-inline-start: -0.02em;
-  font-size: clamp(3.3rem, 18.4vw, 14.5rem);
   white-space: nowrap;
 }
 
